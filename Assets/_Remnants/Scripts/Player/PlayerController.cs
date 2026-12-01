@@ -94,7 +94,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (isDead)
+        if (isDead || Time.timeScale == 0f)
         {
             return;
         }
