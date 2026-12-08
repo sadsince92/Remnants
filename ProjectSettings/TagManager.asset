@@ -44,11 +44,11 @@ TagManager:
   - name: Background
     uniqueID: 2602837217
     locked: 0
-  - name: Terrain
-    uniqueID: 2484839865
-    locked: 0
   - name: Player
     uniqueID: 2788930931
+    locked: 0
+  - name: Terrain
+    uniqueID: 2484839865
     locked: 0
   - name: Foreground
     uniqueID: 2048598051
