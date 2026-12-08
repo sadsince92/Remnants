@@ -14,6 +14,7 @@ public class DragonController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private Transform firePoint;
     [SerializeField] private GameObject fireballPrefab;
+    private EnemyHealth enemyHealth;
     #endregion
 
     #region Attack Settings
@@ -23,6 +24,7 @@ public class DragonController : MonoBehaviour
 
     private void Start()
     {
+        enemyHealth = GetComponent<EnemyHealth>();
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
 
         if (playerObject != null)
@@ -33,6 +35,10 @@ public class DragonController : MonoBehaviour
 
     private void Update()
     {
+        if (enemyHealth != null && enemyHealth.IsDead)
+        {
+            return;
+        }
         if (player == null)
         {
             return;
@@ -73,6 +79,10 @@ public class DragonController : MonoBehaviour
 
     public void SpawnFireball()
     {
+        if (enemyHealth != null && enemyHealth.IsDead)
+        {
+            return;
+        }
         if (fireballPrefab == null || firePoint == null)
         {
             return;

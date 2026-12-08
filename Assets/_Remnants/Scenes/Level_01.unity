@@ -628,7 +628,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4.8515625
+  orthographic size: 4.828125
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -4773,11 +4773,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 26.52915
+      value: 26.541
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.64772
+      value: -4.757
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5846,11 +5846,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 30.38915
+      value: 30.395
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.61772
+      value: -4.757
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6185,13 +6185,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1153554080}
     m_Modifications:
+    - target: {fileID: 332389066982593980, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 332389066982593980, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.02085
+      value: -4.155
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.65772
+      value: -4.757
       objectReference: {fileID: 0}
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6224,6 +6232,10 @@ PrefabInstance:
     - target: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4404270775858002821, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
+      propertyPath: maxHealth
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5711633174404296600, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
       propertyPath: m_Name
