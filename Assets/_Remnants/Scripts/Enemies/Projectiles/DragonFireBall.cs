@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -12,15 +11,21 @@ public class DragonFireball : MonoBehaviour
     private Vector2 moveDirection;
     #endregion
 
+    #region Effect Settings
+    [SerializeField] private GameObject impactEffectPrefab;
+    #endregion
+
     #region Component References
     private SpriteRenderer spriteRenderer;
     private Rigidbody2D rb;
+    private Collider2D fireballCollider;
     #endregion
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        fireballCollider = GetComponent<Collider2D>();
     }
 
     private void Start()
@@ -60,8 +65,14 @@ public class DragonFireball : MonoBehaviour
                 playerHealth.TakeDamage(damage, transform.position);
             }
 
+            if (impactEffectPrefab != null)
+            {
+                Vector3 impactPosition = fireballCollider.bounds.center;
+
+                Instantiate(impactEffectPrefab, impactPosition, Quaternion.identity);
+            }
+
             Destroy(gameObject);
         }
     }
-
 }
