@@ -37,7 +37,6 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0) return;
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
-        Debug.Log(gameObject.name + " | Damage: " + damage + " | Remaining HP: " + currentHealth + "/" + maxHealth);
 
         anim.SetTrigger("hurt");
 
