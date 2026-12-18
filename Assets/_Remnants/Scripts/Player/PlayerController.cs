@@ -123,8 +123,8 @@ public class PlayerController : MonoBehaviour
                 jumpCutRequested = true;
             }
         }
-        if (Keyboard.current.leftShiftKey.wasPressedThisFrame && !isDashing && !isKnockedBack && (!isAttacking || attackCanDashCancel))
-        {
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame && !isDashing && !isKnockedBack && !anim.GetBool("isHurt") && (!isAttacking || attackCanDashCancel))
+            {
             if (isGrounded && groundDashCooldownTimer <= 0f)
             {
                 StartDash();
@@ -150,7 +150,7 @@ public class PlayerController : MonoBehaviour
         // Attack Input
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            if (isGrounded && !isDashing && !isKnockedBack)
+            if (isGrounded && !isDashing && !isKnockedBack && !anim.GetBool("isHurt"))
             {
                 if (isAttacking)
                 {

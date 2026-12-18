@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Remnants/Scenes/GameOver.unity
     guid: a81b2cbd4905fab449ff44240c25d503
+  - enabled: 1
+    path: Assets/_Remnants/Scenes/Victory.unity
+    guid: ad6484f537b4e0a46b8fe18a25c700f4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
