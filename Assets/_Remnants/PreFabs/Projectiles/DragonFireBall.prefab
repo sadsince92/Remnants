@@ -2614,6 +2614,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   moveSpeed: 6
-  damage: 0
+  damage: 20
   lifetime: 3
   impactEffectPrefab: {fileID: 7608794364899452136, guid: ed4a6926a17f8394f8c964f9aba4b61a, type: 3}
