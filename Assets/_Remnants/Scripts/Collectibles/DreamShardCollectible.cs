@@ -13,6 +13,11 @@ public class DreamShardCollectible : MonoBehaviour
     [SerializeField] private Vector3 effectOffset = new Vector3(0f, -0.3f, 0f);
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip collectibleSound;
+    [SerializeField] private float collectibleVolume = 1f;
+    #endregion
+
     private void Start()
     {
         counterUI = FindAnyObjectByType<DreamShardCounterUI>();
@@ -46,9 +51,15 @@ public class DreamShardCollectible : MonoBehaviour
 
             }
 
+            if (SoundEffectManager.Instance != null)
+            {
+                SoundEffectManager.Instance.PlaySound(collectibleSound, collectibleVolume);
+            }
+            if (SoundEffectManager.Instance != null)
+            {
+                SoundEffectManager.Instance.PlaySound(collectibleSound, collectibleVolume);
+            }
             Destroy(gameObject);
         }
     }
 }
-
-

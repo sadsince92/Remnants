@@ -47,6 +47,18 @@ public class PlayerController : MonoBehaviour
     private float groundDashCooldownTimer;
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip doubleJumpSound;
+    [SerializeField] private AudioClip groundDashSound;
+    [SerializeField] private AudioClip airDashSound;
+
+    [SerializeField] private float jumpVolume = 1f;
+    [SerializeField] private float doubleJumpVolume = 1f;
+    [SerializeField] private float groundDashVolume = 1f;
+    [SerializeField] private float airDashVolume = 1f;
+    #endregion
+
     #region Knockback Settings
     // -- KNOCKBACK -- //
     [SerializeField] private float knockbackForce = 8f;
@@ -253,6 +265,11 @@ public class PlayerController : MonoBehaviour
                 jumpsRemaining--;
                 jumpBufferCounter = 0f;
                 coyoteTimeCounter = 0f;
+
+                if (SoundEffectManager.Instance != null)
+                {
+                    SoundEffectManager.Instance.PlaySound(jumpSound, jumpVolume);
+                }
             }
             else if (hasDoubleJump && jumpsRemaining > 0)
             {
@@ -260,6 +277,11 @@ public class PlayerController : MonoBehaviour
                 jumpsRemaining--;
                 jumpBufferCounter = 0f;
                 coyoteTimeCounter = 0f;
+
+                if (SoundEffectManager.Instance != null)
+                {
+                    SoundEffectManager.Instance.PlaySound(doubleJumpSound, doubleJumpVolume);
+                }
             }
         }
         if (jumpCutRequested)
@@ -463,10 +485,20 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             groundDashCooldownTimer = groundDashCooldown;
+
+            if (SoundEffectManager.Instance != null)
+            {
+                SoundEffectManager.Instance.PlaySound(groundDashSound, groundDashVolume);
+            }
         }
         else
         {
             airDashAvailable = false;
+
+            if (SoundEffectManager.Instance != null)
+            {
+                SoundEffectManager.Instance.PlaySound(airDashSound, airDashVolume);
+            }
         }
 
         jumpBufferCounter = 0f;

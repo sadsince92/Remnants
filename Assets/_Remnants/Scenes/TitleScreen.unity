@@ -344,6 +344,7 @@ GameObject:
   - component: {fileID: 322219519}
   - component: {fileID: 322219518}
   - component: {fileID: 322219517}
+  - component: {fileID: 322219520}
   m_Layer: 5
   m_Name: Extra
   m_TagString: Untagged
@@ -452,6 +453,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 322219515}
   m_CullTransparentMesh: 1
+--- !u!114 &322219520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322219515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca5210157b6d3c48aff283b26261c89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
+  clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
+  hoverVolume: 1
+  clickVolume: 0.5
 --- !u!1 &343961383
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,6 +481,7 @@ GameObject:
   - component: {fileID: 343961387}
   - component: {fileID: 343961386}
   - component: {fileID: 343961385}
+  - component: {fileID: 343961388}
   m_Layer: 5
   m_Name: Options
   m_TagString: Untagged
@@ -584,6 +602,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343961383}
   m_CullTransparentMesh: 1
+--- !u!114 &343961388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 343961383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca5210157b6d3c48aff283b26261c89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
+  clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
+  hoverVolume: 1
+  clickVolume: 0.5
 --- !u!1 &561200673
 GameObject:
   m_ObjectHideFlags: 0
@@ -693,6 +727,27 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &763560243 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5852563323922055808, guid: 7f12113cf51e0da47998ad531608a9e0, type: 3}
+  m_PrefabInstance: {fileID: 7206760456139834774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &763560248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 763560243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca5210157b6d3c48aff283b26261c89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
+  clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
+  hoverVolume: 1
+  clickVolume: 0.5
 --- !u!1 &846001553
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,6 +1205,7 @@ GameObject:
   - component: {fileID: 1679839649}
   - component: {fileID: 1679839648}
   - component: {fileID: 1679839647}
+  - component: {fileID: 1679839650}
   m_Layer: 5
   m_Name: StartGame
   m_TagString: Untagged
@@ -1270,6 +1326,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1679839645}
   m_CullTransparentMesh: 1
+--- !u!114 &1679839650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1679839645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca5210157b6d3c48aff283b26261c89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
+  clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
+  hoverVolume: 1
+  clickVolume: 0.5
 --- !u!1 &1767333278
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,7 +1421,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -45}
+  m_AnchoredPosition: {x: 0, y: -35}
   m_SizeDelta: {x: 180, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1852652491
@@ -1390,6 +1462,148 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1852652489}
   m_CullTransparentMesh: 1
+--- !u!1 &1943766714
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1943766717}
+  - component: {fileID: 1943766716}
+  - component: {fileID: 1943766715}
+  m_Layer: 0
+  m_Name: SoundEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1943766715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943766714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f05417b23659da4aa7468ac1483b32b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundEffectManager
+--- !u!82 &1943766716
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943766714}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: -6201956327468935022, guid: 848b2c8d052f721498c70b19097f0577, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1943766717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943766714}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 84.90316, y: -3.04391, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1960576488
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,6 +1616,7 @@ GameObject:
   - component: {fileID: 1960576492}
   - component: {fileID: 1960576491}
   - component: {fileID: 1960576490}
+  - component: {fileID: 1960576493}
   m_Layer: 5
   m_Name: ExitGame
   m_TagString: Untagged
@@ -1522,6 +1737,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1960576488}
   m_CullTransparentMesh: 1
+--- !u!114 &1960576493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960576488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ca5210157b6d3c48aff283b26261c89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
+  clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
+  hoverVolume: 1
+  clickVolume: 0.5
 --- !u!1001 &7206760456139834774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1621,7 +1852,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5852563323922055808, guid: 7f12113cf51e0da47998ad531608a9e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 763560248}
   m_SourcePrefab: {fileID: 100100000, guid: 7f12113cf51e0da47998ad531608a9e0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
@@ -1634,3 +1868,4 @@ SceneRoots:
   - {fileID: 846001556}
   - {fileID: 1767333279}
   - {fileID: 1044591845}
+  - {fileID: 1943766717}

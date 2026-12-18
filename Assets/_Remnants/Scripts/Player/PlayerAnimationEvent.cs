@@ -7,6 +7,12 @@ public class PlayerAnimationEvents : MonoBehaviour
     private PlayerController playerController;
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip swordAttack1Sound;
+    [SerializeField] private AudioClip swordAttack2Sound;
+    [SerializeField] private float swordAttackVolume = 1f;
+    #endregion
+
     private void Awake()
     {
         playerHealth = GetComponentInParent<PlayerHealth>();
@@ -37,6 +43,22 @@ public class PlayerAnimationEvents : MonoBehaviour
     public void DisableAttackHitbox()
     {
         playerController.DisableAttackHitbox();
+    }
+
+    public void PlayAttack1Sound()
+    {
+        if (SoundEffectManager.Instance != null)
+        {
+            SoundEffectManager.Instance.PlaySound(swordAttack1Sound, swordAttackVolume);
+        }
+    }
+
+    public void PlayAttack2Sound()
+    {
+        if (SoundEffectManager.Instance != null)
+        {
+            SoundEffectManager.Instance.PlaySound(swordAttack2Sound, swordAttackVolume);
+        }
     }
 
 }
