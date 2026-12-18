@@ -2445,7 +2445,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoubleJumpPowerUp
   collectFXPrefab: {fileID: 7608794364899452136, guid: 5ee19976631149841a1d23dbf33e754b, type: 3}
   collectibleSound: {fileID: 8300000, guid: 3e2a28d01eef7c849b96ea523abe77a7, type: 3}
-  collectibleVolume: 1
+  collectibleVolume: 0.5
 --- !u!114 &5257714355928126185
 MonoBehaviour:
   m_ObjectHideFlags: 0

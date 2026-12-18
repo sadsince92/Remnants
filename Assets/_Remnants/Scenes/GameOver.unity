@@ -267,7 +267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
   hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
   clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
-  hoverVolume: 1
+  hoverVolume: 1.5
   clickVolume: 0.5
 --- !u!1 &203844586
 GameObject:
@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
   hoverSound: {fileID: 8300000, guid: db7660af00b9c124fa55b712ec0262c9, type: 3}
   clickSound: {fileID: 8300000, guid: ca42863540e633d41865b9336fe67e88, type: 3}
-  hoverVolume: 1
+  hoverVolume: 1.5
   clickVolume: 0.5
 --- !u!1 &1950649089
 GameObject:

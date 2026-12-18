@@ -23,6 +23,12 @@ public class EnemyHealth : MonoBehaviour
     private Rigidbody2D rb;
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private float hurtVolume = 1f;
+    #endregion
+
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -37,6 +43,11 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0) return;
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
+
+        if (SoundEffectManager.Instance != null)
+        {
+            SoundEffectManager.Instance.PlaySound(hurtSound, hurtVolume);
+        }
 
         anim.SetTrigger("hurt");
 

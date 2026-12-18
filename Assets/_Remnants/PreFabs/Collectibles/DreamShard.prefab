@@ -2568,4 +2568,4 @@ MonoBehaviour:
   collectEffectPrefab: {fileID: 7608794364899452136, guid: d472663949a1fcb42b6f9c6be69d43f4, type: 3}
   effectOffset: {x: 0, y: -0.3, z: 0}
   collectibleSound: {fileID: 8300000, guid: 3e2a28d01eef7c849b96ea523abe77a7, type: 3}
-  collectibleVolume: 1
+  collectibleVolume: 0.5

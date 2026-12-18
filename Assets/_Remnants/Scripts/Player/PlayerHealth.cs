@@ -16,6 +16,11 @@ public class PlayerHealth : MonoBehaviour
     private float invincibilityTimer;
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private float hurtVolume = 1f;
+    #endregion
+
     #region Component References
     [SerializeField] private HealthBarUI healthBarUI;
     private SpriteRenderer spriteRenderer;
@@ -75,6 +80,11 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - damage, 0);
         healthBarUI.UpdateHealthBar(currentHealth, maxHealth);
+
+        if (SoundEffectManager.Instance != null)
+        {
+            SoundEffectManager.Instance.PlaySound(hurtSound, hurtVolume);
+        }
 
         if (currentHealth <= 0)
         {

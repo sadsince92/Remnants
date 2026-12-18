@@ -107,7 +107,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 40
+  deathAnimationDuration: 0
   deathFadeDuration: 1
+  fallOnDeath: 0
+  deathGravityScale: 2
+  terrainCollider: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: c46cbe60cb2f68c4e82f1b2fb4819edd, type: 3}
+  hurtVolume: 0.35
 --- !u!1 &7495555844002956473
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,7 +193,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1506036365
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6196283451239554138, guid: b5a503e08acb51b468ecc71315366cfa, type: 3}

@@ -149,7 +149,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1506036365
-  m_SortingLayer: 3
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 815424164945274260, guid: 38886810548a0b14aadb1cc40619b3ea, type: 3}
@@ -253,6 +253,8 @@ MonoBehaviour:
   firePoint: {fileID: 357618626378782001}
   fireballPrefab: {fileID: 2277002877343912646, guid: 06662f8c696e5ef4fb8a54fb55f5b6da, type: 3}
   attackCooldown: 2.5
+  fireballSound: {fileID: 8300000, guid: 058a490e592ab7a42ae5874128eace77, type: 3}
+  fireballVolume: 0.25
 --- !u!114 &7522542752536617167
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -271,6 +273,8 @@ MonoBehaviour:
   fallOnDeath: 1
   deathGravityScale: 2
   terrainCollider: {fileID: 5967063311572440984}
+  hurtSound: {fileID: 8300000, guid: c46cbe60cb2f68c4e82f1b2fb4819edd, type: 3}
+  hurtVolume: 0.35
 --- !u!70 &3316844291174787093
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

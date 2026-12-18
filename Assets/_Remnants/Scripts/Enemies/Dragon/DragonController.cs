@@ -22,6 +22,11 @@ public class DragonController : MonoBehaviour
     private float attackTimer;
     #endregion
 
+    #region Sound Settings
+    [SerializeField] private AudioClip fireballSound;
+    [SerializeField] private float fireballVolume = 1f;
+    #endregion
+
     private void Start()
     {
         enemyHealth = GetComponent<EnemyHealth>();
@@ -110,6 +115,11 @@ public class DragonController : MonoBehaviour
         if (projectile != null)
         {
             projectile.Initialize(direction);
+
+            if (SoundEffectManager.Instance != null)
+            {
+                SoundEffectManager.Instance.PlaySound(fireballSound, fireballVolume);
+            }
         }
     }
 
