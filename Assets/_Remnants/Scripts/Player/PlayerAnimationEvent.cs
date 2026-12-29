@@ -10,6 +10,7 @@ public class PlayerAnimationEvents : MonoBehaviour
     #region Sound Settings
     [SerializeField] private AudioClip swordAttack1Sound;
     [SerializeField] private AudioClip swordAttack2Sound;
+    [SerializeField] private AudioClip swordAttack3Sound;
     [SerializeField] private float swordAttackVolume = 1f;
     #endregion
 
@@ -58,6 +59,15 @@ public class PlayerAnimationEvents : MonoBehaviour
         if (SoundEffectManager.Instance != null)
         {
             SoundEffectManager.Instance.PlaySound(swordAttack2Sound, swordAttackVolume);
+        }
+    }
+
+    public void PlayAttack3Sound()
+    {
+        if (SoundEffectManager.Instance != null)
+        {
+            SoundEffectManager.Instance.PlaySound(
+                swordAttack3Sound, swordAttackVolume);
         }
     }
 

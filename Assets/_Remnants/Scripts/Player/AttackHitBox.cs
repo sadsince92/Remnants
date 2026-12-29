@@ -15,12 +15,20 @@ public class AttackHitbox : MonoBehaviour
     [SerializeField] private Vector2 attack2Offset = new Vector2(0f, -0.1f);
     #endregion
 
+    #region Attack 3 Settings
+    [SerializeField] private int attack3Damage = 25;
+    [SerializeField] private Vector2 attack3Size = new Vector2(1.5f, 1.5f);
+    [SerializeField] private Vector2 attack3Offset = new Vector2(0f, -0.3f);
+    #endregion
+
     #region Current Attack
     private int attackDamage = 20;
+    private int currentAttackNumber;
     #endregion
 
     #region Component References
     private BoxCollider2D hitboxCollider;
+    private PlayerController playerController;
     [SerializeField] private ParticleSystem hitParticlesPrefab;
     #endregion
 
@@ -29,11 +37,15 @@ public class AttackHitbox : MonoBehaviour
     private void Awake()
     {
         hitboxCollider = GetComponent<BoxCollider2D>();
+        playerController = GetComponentInParent<PlayerController>();
+
         hitboxCollider.enabled = false;
     }
 
     public void ConfigureAttack(int attackNumber)
     {
+        currentAttackNumber = attackNumber;
+
         if (attackNumber == 1)
         {
             attackDamage = attack1Damage;
@@ -46,8 +58,13 @@ public class AttackHitbox : MonoBehaviour
             hitboxCollider.size = attack2Size;
             hitboxCollider.offset = attack2Offset;
         }
+        else if (attackNumber == 3)
+        {
+            attackDamage = attack3Damage;
+            hitboxCollider.size = attack3Size;
+            hitboxCollider.offset = attack3Offset;
+        }
     }
-
     public void EnableHitbox()
     {
         enemiesHit.Clear();
@@ -63,8 +80,10 @@ public class AttackHitbox : MonoBehaviour
     {
         EnemyHealth enemy = other.GetComponentInParent<EnemyHealth>();
 
-        if (enemy == null || enemiesHit.Contains(enemy))
+        if (enemy == null || enemy.IsDead || enemiesHit.Contains(enemy))
+        {
             return;
+        }
 
         enemiesHit.Add(enemy);
 
@@ -72,14 +91,20 @@ public class AttackHitbox : MonoBehaviour
 
         enemy.TakeDamage(attackDamage);
 
+        // Restore one jump charge on a successful aerial attack
+        if (currentAttackNumber == 3 && playerController != null)
+        {
+            playerController.RestoreAirJump();
+        }
+
         if (hitParticlesPrefab != null)
         {
-            ParticleSystem particles = Instantiate(hitParticlesPrefab, hitPosition, Quaternion.identity);
-                
+            ParticleSystem particles = Instantiate(
+                hitParticlesPrefab, hitPosition, Quaternion.identity);
+
             particles.Play();
 
             Destroy(particles.gameObject, 1f);
         }
     }
 }
-

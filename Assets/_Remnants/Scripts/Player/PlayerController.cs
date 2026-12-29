@@ -27,6 +27,14 @@ public class PlayerController : MonoBehaviour
     private float jumpBufferCounter;
     #endregion
 
+    #region Jump Effect Settings
+    [SerializeField] private GameObject jumpDustPrefab;
+    [SerializeField] private Vector2 jumpDustOffset = new Vector2(0.15f, -0.5f);
+
+    [SerializeField] private GameObject doubleJumpDustPrefab;
+    [SerializeField] private Vector2 doubleJumpDustOffset = new Vector2(0.25f, -0.5f);
+    #endregion
+
     #region Double Jump
     // -- DOUBLE JUMP -- //
     [SerializeField] private bool hasDoubleJump = false;
@@ -75,6 +83,12 @@ public class PlayerController : MonoBehaviour
     private int currentAttack;
     private float comboTimer;
     private bool attackCanDashCancel;
+    #endregion
+
+    #region Aerial Attack Settings
+    private bool airAttackAvailable;
+    private bool airAttackRewardGranted;
+    private int restoredJumpCharges;
     #endregion
 
     #region Ground Check Settings
@@ -162,31 +176,28 @@ public class PlayerController : MonoBehaviour
         // Attack Input
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            if (isGrounded && !isDashing && !isKnockedBack && !anim.GetBool("isHurt"))
+            if (!isDashing && !isKnockedBack && !anim.GetBool("isHurt"))
             {
-                if (isAttacking)
+                if (isGrounded)
                 {
-                    // Queue Attack 2 while Attack 1 is playing
-                    if (currentAttack == 1)
+                    if (isAttacking)
                     {
-                        attackBuffered = true;
-                        anim.SetBool("comboQueued", true);
+                        // Queue Attack 2 while Attack 1 is playing
+                        if (currentAttack == 1)
+                        {
+                            attackBuffered = true;
+                            anim.SetBool("comboQueued", true);
+                        }
+                    }
+                    else
+                    {
+                        StartAttack();
                     }
                 }
-                else
+                else if (!isAttacking && airAttackAvailable)
                 {
-                    StartAttack();
+                    StartAirAttack();
                 }
-            }
-        }
-        if (comboTimer > 0f && !isAttacking)
-        {
-            comboTimer -= Time.deltaTime;
-
-            if (comboTimer <= 0f)
-            {
-                comboTimer = 0f;
-                currentAttack = 0;
             }
         }
         FlipSprite();
@@ -203,6 +214,18 @@ public class PlayerController : MonoBehaviour
         }
 
         CheckGrounded();
+
+        // Cancel ground attacks if Angie becomes airborne
+        if (isAttacking && currentAttack != 3 && !isGrounded)
+        {
+            CancelAttack();
+        }
+
+        // Cancel aerial attacks if Angie lands
+        if (isAttacking && currentAttack == 3 && isGrounded)
+        {
+            CancelAttack();
+        }
 
         // Coyote Time
         if (isGrounded)
@@ -250,8 +273,19 @@ public class PlayerController : MonoBehaviour
 
         if (isAttacking)
         {
-            rb.linearVelocityX = 0f;
-            ApplyFallGravity();
+            if (currentAttack == 3)
+            {
+                // Maintain aerial attack suspension
+                rb.linearVelocity = Vector2.zero;
+                rb.gravityScale = 0f;
+            }
+            else
+            {
+                // Maintain ground attack behaviour
+                rb.linearVelocityX = 0f;
+                ApplyFallGravity();
+            }
+
             return;
         }
 
@@ -262,6 +296,8 @@ public class PlayerController : MonoBehaviour
             if (coyoteTimeCounter > 0f && jumpsRemaining > 0)
             {
                 Jump();
+                SpawnJumpDust();
+
                 jumpsRemaining--;
                 jumpBufferCounter = 0f;
                 coyoteTimeCounter = 0f;
@@ -271,16 +307,28 @@ public class PlayerController : MonoBehaviour
                     SoundEffectManager.Instance.PlaySound(jumpSound, jumpVolume);
                 }
             }
-            else if (hasDoubleJump && jumpsRemaining > 0)
+            else if ((hasDoubleJump && jumpsRemaining > 0) ||
+                     restoredJumpCharges > 0)
             {
                 Jump();
-                jumpsRemaining--;
+                SpawnDoubleJumpDust();
+
+                if (restoredJumpCharges > 0)
+                {
+                    restoredJumpCharges--;
+                }
+                else
+                {
+                    jumpsRemaining--;
+                }
+
                 jumpBufferCounter = 0f;
                 coyoteTimeCounter = 0f;
 
                 if (SoundEffectManager.Instance != null)
                 {
-                    SoundEffectManager.Instance.PlaySound(doubleJumpSound, doubleJumpVolume);
+                    SoundEffectManager.Instance.PlaySound(
+                        doubleJumpSound, doubleJumpVolume);
                 }
             }
         }
@@ -358,6 +406,52 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private void StartAirAttack()
+    {
+        // Prevent aerial suspension too close to the ground
+        if (isGrounded || Physics2D.OverlapBox(
+            new Vector2(col.bounds.center.x,
+                col.bounds.min.y - groundCheckDistance / 2f),
+            new Vector2(col.bounds.size.x * 0.9f,
+                groundCheckDistance),
+            0f, groundLayer) != null)
+        {
+            return;
+        }
+
+        isAttacking = true;
+        currentAttack = 3;
+
+        airAttackAvailable = false;
+        airAttackRewardGranted = false;
+
+        attackBuffered = false;
+        attackCanDashCancel = false;
+        comboTimer = 0f;
+
+        // Suspend Angie in midair
+        rb.linearVelocity = Vector2.zero;
+        rb.gravityScale = 0f;
+
+        attackHitbox.ConfigureAttack(3);
+
+        anim.SetBool("comboQueued", false);
+        anim.SetBool("isAirAttacking", true);
+        anim.SetTrigger("attack3");
+    }
+
+    public void RestoreAirJump()
+    {
+        if (isDead || !isAttacking || currentAttack != 3 ||
+            airAttackRewardGranted || isGrounded)
+        {
+            return;
+        }
+
+        airAttackRewardGranted = true;
+        restoredJumpCharges = 1;
+    }
+
     public void EnableAttackHitbox()
     {
         if (isDead)
@@ -377,6 +471,13 @@ public class PlayerController : MonoBehaviour
     {
         attackHitbox.DisableHitbox();
         attackCanDashCancel = false;
+
+        // Restore gravity after an aerial attack
+        if (currentAttack == 3)
+        {
+            rb.gravityScale = baseGravity;
+            anim.SetBool("isAirAttacking", false);
+        }
 
         if (currentAttack == 1 && attackBuffered)
         {
@@ -410,6 +511,7 @@ public class PlayerController : MonoBehaviour
         attackCanDashCancel = false;
         attackHitbox.ConfigureAttack(2);
     }
+
     public void EnableDashCancel()
     {
         attackCanDashCancel = true;
@@ -418,6 +520,13 @@ public class PlayerController : MonoBehaviour
     private void CancelAttack()
     {
         attackHitbox.DisableHitbox();
+
+        // Restore gravity if an aerial attack is interrupted
+        if (currentAttack == 3)
+        {
+            rb.gravityScale = baseGravity;
+            anim.SetBool("isAirAttacking", false);
+        }
 
         isAttacking = false;
         attackBuffered = false;
@@ -428,6 +537,7 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("comboQueued", false);
         anim.ResetTrigger("attack1");
         anim.ResetTrigger("attack2");
+        anim.ResetTrigger("attack3");
     }
 
     private void CheckGrounded()
@@ -439,11 +549,13 @@ public class PlayerController : MonoBehaviour
         Vector2 boxCenter = new Vector2(bounds.center.x, bounds.min.y - groundCheckDistance / 2f);
         Vector2 boxSize = new Vector2(bounds.size.x * 0.9f, groundCheckDistance);
 
-        isGrounded = Physics2D.OverlapBox(boxCenter, boxSize, 0f, groundLayer) != null;
+        isGrounded = Physics2D.OverlapBox(boxCenter, boxSize, 0f, groundLayer) != null && rb.linearVelocityY <= 0.1f;
 
         if (isGrounded && rb.linearVelocityY <= 0f)
         {
             airDashAvailable = true;
+            airAttackAvailable = false;
+            restoredJumpCharges = 0;
 
             if (hasDoubleJump)
             {
@@ -460,6 +572,60 @@ public class PlayerController : MonoBehaviour
     private void Jump()
     {
         rb.linearVelocityY = jumpForce;
+
+        airAttackAvailable = true;
+    }
+
+    private void SpawnJumpDust()
+    {
+        if (jumpDustPrefab == null)
+        {
+            return;
+        }
+
+        // Left dust effect
+        Vector3 leftPosition = transform.position +
+            new Vector3(-jumpDustOffset.x, jumpDustOffset.y, 0f);
+
+        GameObject leftDust = Instantiate(
+            jumpDustPrefab, leftPosition, Quaternion.identity);
+
+        leftDust.GetComponent<SpriteRenderer>().flipX = false;
+
+        // Right dust effect
+        Vector3 rightPosition = transform.position +
+            new Vector3(jumpDustOffset.x, jumpDustOffset.y, 0f);
+
+        GameObject rightDust = Instantiate(
+            jumpDustPrefab, rightPosition, Quaternion.identity);
+
+        rightDust.GetComponent<SpriteRenderer>().flipX = true;
+    }
+
+    private void SpawnDoubleJumpDust()
+    {
+        if (doubleJumpDustPrefab == null)
+        {
+            return;
+        }
+
+        // Left dust effect
+        Vector3 leftPosition = transform.position +
+            new Vector3(-doubleJumpDustOffset.x, doubleJumpDustOffset.y, 0f);
+
+        GameObject leftDust = Instantiate(
+            doubleJumpDustPrefab, leftPosition, Quaternion.identity);
+
+        leftDust.GetComponent<SpriteRenderer>().flipX = false;
+
+        // Right dust effect
+        Vector3 rightPosition = transform.position +
+            new Vector3(doubleJumpDustOffset.x, doubleJumpDustOffset.y, 0f);
+
+        GameObject rightDust = Instantiate(
+            doubleJumpDustPrefab, rightPosition, Quaternion.identity);
+
+        rightDust.GetComponent<SpriteRenderer>().flipX = true;
     }
 
     private void JumpCut()
