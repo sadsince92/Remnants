@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce = 7f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
     [SerializeField] private float fallGravityMultiplier = 1.5f;
-    [SerializeField] private float jumpBufferTime = 0.1f;
+    [SerializeField] private float jumpBufferTime = 0.2f;
     [SerializeField] private float coyoteTime = 0.1f;
     private float coyoteTimeCounter;
     private bool jumpCutRequested;
@@ -120,8 +120,26 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (isDead || Time.timeScale == 0f)
+        if (isDead)
         {
+            return;
+        }
+
+        if (Time.timeScale == 0f)
+        {
+            if (HitStop.Instance != null && HitStop.Instance.IsFrozen)
+            {
+                if (Keyboard.current.spaceKey.wasPressedThisFrame)
+                {
+                    jumpBufferCounter = jumpBufferTime;
+                }
+
+                if (Keyboard.current.spaceKey.wasReleasedThisFrame)
+                {
+                    jumpCutRequested = true;
+                }
+            }
+
             return;
         }
 
@@ -203,7 +221,12 @@ public class PlayerController : MonoBehaviour
         FlipSprite();
 
         UpdateAnimation();
-        jumpBufferCounter -= Time.deltaTime;
+
+        // Preserve buffered jump input during an aerial attack
+        if (!(isAttacking && currentAttack == 3))
+        {
+            jumpBufferCounter -= Time.deltaTime;
+        }
     }
 
     private void FixedUpdate()
@@ -450,6 +473,11 @@ public class PlayerController : MonoBehaviour
 
         airAttackRewardGranted = true;
         restoredJumpCharges = 1;
+
+        if (HitStop.Instance != null)
+        {
+            HitStop.Instance.Freeze();
+        }
     }
 
     public void EnableAttackHitbox()
@@ -572,6 +600,9 @@ public class PlayerController : MonoBehaviour
     private void Jump()
     {
         rb.linearVelocityY = jumpForce;
+
+        // Only shorten the new jump if Space is no longer held
+        jumpCutRequested = !Keyboard.current.spaceKey.isPressed;
 
         airAttackAvailable = true;
     }
