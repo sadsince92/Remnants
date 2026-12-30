@@ -78,6 +78,14 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
 
+        bool blocked = playerController.CanBlockDamage(damageSourcePosition);
+
+        // A successful block reduces damage by half.
+        if (blocked)
+        {
+            damage = Mathf.CeilToInt(damage * 0.5f);
+        }
+
         currentHealth = Mathf.Max(currentHealth - damage, 0);
         healthBarUI.UpdateHealthBar(currentHealth, maxHealth);
 
@@ -94,10 +102,14 @@ public class PlayerHealth : MonoBehaviour
 
         invincibilityTimer = invincibilityDuration;
 
-        animator.SetBool("isHurt", true);
-        animator.SetTrigger("Hurt");
+        // Blocked hits still grant invincibility, but do not play Hurt.
+        if (!blocked)
+        {
+            animator.SetBool("isHurt", true);
+            animator.SetTrigger("Hurt");
+        }
 
-        playerController.ApplyKnockback(damageSourcePosition);
+        playerController.ApplyKnockback(damageSourcePosition, blocked);
     }
 
     private void Die()

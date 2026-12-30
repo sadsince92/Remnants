@@ -85,6 +85,11 @@ public class PlayerController : MonoBehaviour
     private bool attackCanDashCancel;
     #endregion
 
+    #region Block Settings
+    private bool isBlocking;
+    public bool IsBlocking => isBlocking;
+    #endregion
+
     #region Aerial Attack Settings
     private bool airAttackAvailable;
     private bool airAttackRewardGranted;
@@ -179,6 +184,43 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // Keep the ground dash cooldown running during blocking.
+        if (groundDashCooldownTimer > 0f)
+        {
+            groundDashCooldownTimer -= Time.deltaTime;
+        }
+
+        // Hold Left Ctrl to block while grounded.
+        isBlocking = Keyboard.current.leftCtrlKey.isPressed &&
+                     isGrounded &&
+                     !isDashing &&
+                     !isAttacking &&
+                     !isKnockedBack &&
+                     !anim.GetBool("isHurt");
+
+        anim.SetBool("isBlocking", isBlocking);
+
+        if (isBlocking)
+        {
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+            {
+                sr.flipX = true;
+            }
+            else if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+            {
+                sr.flipX = false;
+            }
+
+            UpdateAttackHitboxDirection();
+
+            moveInput = 0f;
+            jumpBufferCounter = 0f;
+            jumpCutRequested = false;
+
+            UpdateAnimation();
+            return;
+        }
+
         moveInput = 0f;
 
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
@@ -222,10 +264,6 @@ public class PlayerController : MonoBehaviour
             {
                 EndDash();
             }
-        }
-        if (groundDashCooldownTimer > 0f)
-        {
-            groundDashCooldownTimer -= Time.deltaTime;
         }
         // Attack Input
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -273,6 +311,13 @@ public class PlayerController : MonoBehaviour
         }
 
         CheckGrounded();
+
+        // Blocking is a grounded stance, so release it if Angie falls.
+        if (isBlocking && !isGrounded)
+        {
+            isBlocking = false;
+            anim.SetBool("isBlocking", false);
+        }
 
         // Cancel ground attacks if Angie becomes airborne
         if (isAttacking && currentAttack != 3 && !isGrounded)
@@ -345,6 +390,13 @@ public class PlayerController : MonoBehaviour
                 ApplyFallGravity();
             }
 
+            return;
+        }
+
+        if (isBlocking && isGrounded)
+        {
+            rb.linearVelocityX = 0f;
+            ApplyFallGravity();
             return;
         }
 
@@ -784,7 +836,21 @@ public class PlayerController : MonoBehaviour
         anim.SetBool("isDashing", false);
     }
 
-    public void ApplyKnockback(Vector2 damageSourcePosition)
+    public bool CanBlockDamage(Vector2 damageSourcePosition)
+    {
+        if (!isBlocking)
+        {
+            return false;
+        }
+
+        bool damageFromLeft = damageSourcePosition.x < transform.position.x;
+        bool damageFromRight = damageSourcePosition.x > transform.position.x;
+
+        return (sr.flipX && damageFromLeft) ||
+               (!sr.flipX && damageFromRight);
+    }
+
+    public void ApplyKnockback(Vector2 damageSourcePosition, bool blocked)
     {
         if (isDead)
         {
@@ -819,12 +885,19 @@ public class PlayerController : MonoBehaviour
         jumpCutRequested = false;
 
         // Apply horizontal knockback without pushing Angie upwards
-        rb.linearVelocity = new Vector2(knockbackDirection * knockbackForce, Mathf.Min(rb.linearVelocityY, 0f));
+        float appliedKnockbackForce = blocked ? knockbackForce * 0.5f : knockbackForce;
+        rb.linearVelocity = new Vector2(knockbackDirection * appliedKnockbackForce, Mathf.Min(rb.linearVelocityY, 0f));
+
+        isBlocking = false;
+        anim.SetBool("isBlocking", false);
     }
 
     public void HandleDeath()
     {
         isDead = true;
+
+        isBlocking = false;
+        anim.SetBool("isBlocking", false);
 
         CancelAttack();
 
