@@ -89,6 +89,8 @@ public class PlayerController : MonoBehaviour
     private bool airAttackAvailable;
     private bool airAttackRewardGranted;
     private int restoredJumpCharges;
+    [SerializeField] private GameObject airJumpResetPrefab;
+    [SerializeField] private Vector2 airJumpResetOffset = Vector2.zero;
     #endregion
 
     #region Ground Check Settings
@@ -105,6 +107,7 @@ public class PlayerController : MonoBehaviour
     private Animator anim;
     private CapsuleCollider2D col;
     [SerializeField] private AttackHitbox attackHitbox;
+    [SerializeField] private AirJumpOutline airJumpOutline;
     #endregion
 
     private void Awake()
@@ -473,6 +476,20 @@ public class PlayerController : MonoBehaviour
 
         airAttackRewardGranted = true;
         restoredJumpCharges = 1;
+
+        if (airJumpOutline != null)
+        {
+            airJumpOutline.PlayOutline();
+        }
+
+        if (airJumpResetPrefab != null)
+        {
+            Vector3 effectPosition = transform.position +
+                (Vector3)airJumpResetOffset;
+
+            Instantiate(airJumpResetPrefab,
+                effectPosition, Quaternion.identity);
+        }
 
         if (HitStop.Instance != null)
         {
