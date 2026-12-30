@@ -402,7 +402,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 113491525}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -342398598645720501, guid: 848b2c8d052f721498c70b19097f0577, type: 2}
   m_audioClip: {fileID: 0}
@@ -1344,6 +1344,7 @@ MonoBehaviour:
     m_Bits: 64
   groundCheckDistance: 0.1
   attackHitbox: {fileID: 731862069}
+  airJumpOutline: {fileID: 660291656}
 --- !u!114 &348456381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2546,6 +2547,7 @@ GameObject:
   - component: {fileID: 660291652}
   - component: {fileID: 660291654}
   - component: {fileID: 660291655}
+  - component: {fileID: 660291656}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -2616,7 +2618,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: f4670fb6ad1c26948850d721d20ef517, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2678,6 +2680,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f41d27e51c15e6341a705c85e3e6fa76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathEvent
+--- !u!114 &660291656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660291650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 940ac3d714b351c48a4c392ef5e3a0ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AirJumpOutline
+  holdDuration: 0.1
+  fadeDuration: 0.1
 --- !u!4 &681524919 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 690097434401896341, guid: ad1b9974226b21e4292ed94b917b2c30, type: 3}
