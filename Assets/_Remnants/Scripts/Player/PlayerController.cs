@@ -110,6 +110,39 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private AirJumpOutline airJumpOutline;
     #endregion
 
+    #region Interaction Settings
+    public bool CanInteract =>
+        isGrounded &&
+        !isDead &&
+        !isDashing &&
+        !isAttacking &&
+        !isKnockedBack &&
+        !anim.GetBool("isHurt") &&
+        Mathf.Abs(rb.linearVelocityY) <= 0.1f &&
+        jumpBufferCounter <= 0f;
+    #endregion
+
+    #region Upgrade Settings
+    private bool hasDustGlow = false;
+
+    public bool HasDustGlow => hasDustGlow;
+
+    public void UnlockDustGlow()
+    {
+        hasDustGlow = true;
+    }
+
+    private void ApplyDustGlow(GameObject dust)
+    {
+        Transform dustGlow = dust.transform.Find("DustGlow");
+
+        if (dustGlow != null)
+        {
+            dustGlow.gameObject.SetActive(hasDustGlow);
+        }
+    }
+    #endregion
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -648,6 +681,9 @@ public class PlayerController : MonoBehaviour
             jumpDustPrefab, rightPosition, Quaternion.identity);
 
         rightDust.GetComponent<SpriteRenderer>().flipX = true;
+
+        ApplyDustGlow(leftDust);
+        ApplyDustGlow(rightDust);
     }
 
     private void SpawnDoubleJumpDust()
@@ -674,6 +710,9 @@ public class PlayerController : MonoBehaviour
             doubleJumpDustPrefab, rightPosition, Quaternion.identity);
 
         rightDust.GetComponent<SpriteRenderer>().flipX = true;
+
+        ApplyDustGlow(leftDust);
+        ApplyDustGlow(rightDust);
     }
 
     private void JumpCut()
@@ -731,6 +770,8 @@ public class PlayerController : MonoBehaviour
         Vector3 dustPosition = transform.position + new Vector3(-dashDirection * dashDustOffset.x, dashDustOffset.y, 0f);
         GameObject dust = Instantiate(dashDustPrefab, dustPosition, Quaternion.identity);
         dust.GetComponent<SpriteRenderer>().flipX = dashDirection < 0f;
+
+        ApplyDustGlow(dust);
     }
 
     private void EndDash()

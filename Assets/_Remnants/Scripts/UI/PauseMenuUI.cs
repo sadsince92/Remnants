@@ -58,6 +58,11 @@ public class PauseMenuUI : MonoBehaviour
 
     public void PauseGame()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
+
         isPaused = true;
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
